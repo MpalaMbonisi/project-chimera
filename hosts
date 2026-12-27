@@ -1,0 +1,13 @@
+[redisservers]
+vm-redis ansible_host=192.168.122.11
+
+[nginxservers]
+vm-nginx ansible_host=192.168.122.12
+
+[flaskservers]
+vm-flask ansible_host=192.168.122.13
+
+[production:children]
+nginxservers
+flaskservers
+redisservers
