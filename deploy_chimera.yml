@@ -6,3 +6,9 @@
     - chimera_common
     - geerlingguy.security
     - chimera_firewall
+
+- name: Configure Redis
+  hosts: redisservers
+  become: true
+  roles:
+    - chimera_redis
