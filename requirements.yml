@@ -1,0 +1,11 @@
+---
+# Bypass Ansible Galaxy 503 outages by pulling the role directly from its Git repository.
+roles:
+  - name: geerlingguy.security
+    src: https://github.com/geerlingguy/ansible-role-security.git
+    scm: git
+    version: 3.1.0
+
+collections:
+  - name: ansible.posix
+  - name: community.general
