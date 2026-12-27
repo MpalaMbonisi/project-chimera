@@ -1,0 +1,5 @@
+---
+chimera_nginx_backend_port: "{{ chimera_flask_app_port }}"
+chimera_nginx_listen_port: 80
+chimera_nginx_config_path: /etc/nginx/nginx.conf
+chimera_nginx_ssl_dir: /etc/nginx/ssl

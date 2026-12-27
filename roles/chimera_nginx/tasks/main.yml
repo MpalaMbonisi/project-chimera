@@ -1,0 +1,47 @@
+---
+- name: Install nginx and certificate library
+  ansible.builtin.apt:
+    name: [nginx, python3-cryptography]
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Create SSL directory for nginx
+  ansible.builtin.file:
+    path: "{{ chimera_nginx_ssl_dir }}"
+    state: directory
+    mode: "0750"
+
+- name: Generate private key
+  community.crypto.openssl_privatekey:
+    path: "{{ chimera_nginx_ssl_dir }}/chimera.key"
+    mode: "0600"
+  notify: Reload nginx
+
+- name: Generate certificate signing request
+  community.crypto.openssl_csr:
+    path: "{{ chimera_nginx_ssl_dir }}/chimera.csr"
+    privatekey_path: "{{ chimera_nginx_ssl_dir }}/chimera.key"
+    common_name: "{{ ansible_host }}"
+    subject_alt_name: "IP:{{ ansible_host }}"
+
+- name: Generate self-signed certificate
+  community.crypto.x509_certificate:
+    path: "{{ chimera_nginx_ssl_dir }}/chimera.crt"
+    privatekey_path: "{{ chimera_nginx_ssl_dir }}/chimera.key"
+    csr_path: "{{ chimera_nginx_ssl_dir }}/chimera.csr"
+    provider: selfsigned
+  notify: Reload nginx
+
+- name: Deploy nginx.conf
+  ansible.builtin.template:
+    src: nginx.conf.j2
+    dest: "{{ chimera_nginx_config_path }}"
+    mode: "0644"
+    validate: nginx -t -c %s
+  notify: Reload nginx
+
+- name: Ensure nginx is running and enabled
+  ansible.builtin.systemd_service:
+    name: nginx
+    state: started
+    enabled: true
