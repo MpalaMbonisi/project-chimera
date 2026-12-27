@@ -4,6 +4,7 @@ chimera_common_public_key_file: ~/.ssh/id_ed25519.pub
 chimera_bootstrap_user: mpalambonisi
 chimera_flask_app_port: 5000
 chimera_redis_port: 6379
+chimera_redis_password: "{{ vault_redis_password }}"
 security_ssh_allowed_users:
   - "{{ chimera_bootstrap_user }}"
   - "{{ chimera_common_username }}"
