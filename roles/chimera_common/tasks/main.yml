@@ -1,0 +1,25 @@
+---
+- name: Update apt cache
+  ansible.builtin.apt:
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: "Create {{ chimera_common_username }}"
+  ansible.builtin.user:
+    name: "{{ chimera_common_username }}"
+    shell: /bin/bash
+    state: present
+
+- name: "Add SSH authorized key for {{ chimera_common_username }}"
+  ansible.posix.authorized_key:
+    user: "{{ chimera_common_username }}"
+    key: "{{ lookup('file', chimera_common_public_key_file) }}"
+
+- name: Deploy sudoers
+  ansible.builtin.template:
+    src: sudoers.j2
+    dest: "/etc/sudoers.d/{{ chimera_common_username }}"
+    owner: root
+    group: root
+    mode: "0440"
+    validate: "/usr/sbin/visudo -cf %s"
