@@ -1,0 +1,7 @@
+---
+- name: Apply baseline and firewall
+  hosts: production
+  become: true
+  roles:
+    - chimera_common
+    - geerlingguy.security
