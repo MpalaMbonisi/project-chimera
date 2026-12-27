@@ -16,5 +16,11 @@
 - name: Configure Flask and Gunicorn app
   hosts: flaskservers
   become: true
-  roles: 
+  roles:
     - chimera_flask
+
+- name: Configure nginx
+  hosts: nginxservers
+  become: true
+  roles:
+    - chimera_nginx
