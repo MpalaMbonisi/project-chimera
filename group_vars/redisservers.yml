@@ -1,0 +1,4 @@
+---
+chimera_firewall_rules:
+  - port: "{{ chimera_redis_port }}"
+    from: "{{ hostvars[groups['flaskservers'][0]]['ansible_host'] }}"

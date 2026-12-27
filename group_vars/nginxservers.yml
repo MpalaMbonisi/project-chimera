@@ -1,0 +1,5 @@
+---
+chimera_nginx_app_port: 80
+chimera_firewall_rules:
+  - port: "{{ chimera_nginx_app_port }}"
+  - port: 443

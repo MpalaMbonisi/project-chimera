@@ -1,0 +1,25 @@
+---
+- name: Install UFW
+  ansible.builtin.apt:
+    name: ufw
+    state: present
+
+- name: Allow SSH
+  community.general.ufw:
+    rule: allow
+    port: "{{ chimera_firewall_ssh_port }}"
+    proto: tcp
+
+- name: Add host-specific rules
+  community.general.ufw:
+    rule: allow
+    port: "{{ item.port }}"
+    proto: tcp
+    from_ip: "{{ item.from | default('any') }}"
+  loop: "{{ chimera_firewall_rules }}"
+
+- name: Enable firewall and deny other incoming traffic
+  community.general.ufw:
+    state: enabled
+    default: "deny"
+    direction: incoming
