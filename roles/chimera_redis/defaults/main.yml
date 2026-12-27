@@ -1,0 +1,3 @@
+---
+chimera_redis_port: 6379
+chimera_redis_password: redis_password

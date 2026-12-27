@@ -1,0 +1,8 @@
+# Managed by Ansible - don't edit
+bind 127.0.0.1 {{ ansible_host }}
+port {{ chimera_redis_port }}
+requirepass {{ chimera_redis_password }}
+dir /var/lib/redis
+logfile /var/log/redis/redis-server.log
+maxmemory 256
+maxmemory-policy allkeys-lru

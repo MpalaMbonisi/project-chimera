@@ -1,0 +1,26 @@
+---
+
+- name: Install
+  ansible.builtin.apt:
+    name: redis-server
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Copy custom redis.conf
+  ansible.builtin.template:
+    src: redis.conf.j2
+    dest: /etc/redis/redis.conf
+    owner: root
+    group: redis
+    mode: "0640"
+  no_log: true
+  notify: Restart Redis
+
+- name: Apply pending Redis restarts now
+  ansible.builtin.meta: flush_handlers
+
+- name: Ensure Redis is running
+  ansible.builtin.systemd_service:
+    name: redis-server
+    state: started
+    enabled: true
