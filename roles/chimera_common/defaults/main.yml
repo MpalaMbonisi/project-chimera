@@ -1,2 +1,3 @@
 ---
 chimera_common_username: chimera_admin
+chimera_common_public_key_file: ~/.ssh/id_ed25519.pub
