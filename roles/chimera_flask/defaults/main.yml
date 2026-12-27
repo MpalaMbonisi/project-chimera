@@ -1,0 +1,6 @@
+---
+chimera_flask_app_port: 5000
+chimera_flask_app_user: chimera
+chimera_flask_app_dir: /opt/flaskapp
+chimera_flask_app_name: chimera-app
+chimera_flask_venv_dir: "{{ chimera_flask_app_dir }}/venv"

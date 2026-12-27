@@ -1,0 +1,66 @@
+---
+- name: Install prerequisite packages
+  ansible.builtin.apt:
+    name: [python3-pip, python3-venv]
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Create service user group
+  ansible.builtin.group:
+    name: "{{ chimera_flask_app_user }}"
+    system: true
+
+- name: Create service user
+  ansible.builtin.user:
+    name: "{{ chimera_flask_app_user }}"
+    group: "{{ chimera_flask_app_user }}"
+    state: present
+    shell: /usr/sbin/nologin
+    system: true
+
+- name: Create application directory and config directories
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    mode: "0755"
+  loop:
+    - "{{ chimera_flask_app_dir }}"
+    - /etc/chimera
+
+- name: Install Python packages into the venv
+  ansible.builtin.pip:
+    name: [flask, gunicorn, redis]
+    virtualenv: "{{ chimera_flask_venv_dir }}"
+    virtualenv_command: python3 -m venv
+  notify: Restart gunicorn
+
+- name: Copy application
+  ansible.builtin.copy:
+    src: app.py
+    dest: "{{ chimera_flask_app_dir }}/app.py"
+    mode: "0644"
+  notify: Restart gunicorn
+
+- name: Deploy application env file
+  ansible.builtin.template:
+    src: app.env.j2
+    dest: /etc/chimera/app.env
+    mode: "0600"
+  no_log: true
+  notify: Restart gunicorn
+
+- name: Deploy gunicorn service file
+  ansible.builtin.template:
+    src: chimera-app.service.j2
+    dest: "/etc/systemd/system/{{ chimera_flask_app_name }}.service"
+    mode: "0644"
+  notify:
+    - Reload systemd
+    - Restart gunicorn
+
+- name: Enable and start the service
+  ansible.builtin.systemd_service:
+    name: "{{ chimera_flask_app_name }}"
+    daemon_reload: true
+    enabled: true
+    state: started

@@ -1,0 +1,9 @@
+---
+galaxy_info:
+  author: Mbonisi
+  description: Install and configure flask app
+  license: proprietary
+  min_ansible_version: "2.2"
+  galaxy_tags: []
+
+dependencies: []
