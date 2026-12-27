@@ -5,3 +5,4 @@
   roles:
     - chimera_common
     - geerlingguy.security
+    - chimera_firewall
