@@ -4,5 +4,5 @@ port {{ chimera_redis_port }}
 requirepass {{ chimera_redis_password }}
 dir /var/lib/redis
 logfile /var/log/redis/redis-server.log
-maxmemory 256
+maxmemory 256mb
 maxmemory-policy allkeys-lru
